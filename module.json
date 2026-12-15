@@ -1,0 +1,54 @@
+{
+  "id": "niks-token-color-marker",
+  "title": "Nik's Token Color Marker",
+  "description": "<p>Mark tokens with colors, numbers, letters or images from a palette in the Token HUD, to tell creatures with the same image apart. Based on Token Color Marker by Gundancer.</p>",
+  "url": "https://github.com/nschoenwald/niks-token-color-marker",
+  "manifest": "https://github.com/nschoenwald/niks-token-color-marker/releases/latest/download/module.json",
+  "download": "https://github.com/nschoenwald/niks-token-color-marker/releases/latest/download/module.zip",
+  "bugs": "https://github.com/nschoenwald/niks-token-color-marker/issues",
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "license": "LICENSE",
+  "version": "14.0.0",
+  "authors": [
+    {
+      "name": "nikolai.sw"
+    },
+    {
+      "name": "Gundancer",
+      "url": "https://github.com/Gundancer"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14.371",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/style.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json"
+    }
+  ],
+  "relationships": {
+    "conflicts": [
+      {
+        "id": "token-color-marker",
+        "type": "module",
+        "reason": "Nik's Token Color Marker is a fork of this module. Use only one of the two."
+      }
+    ]
+  }
+}

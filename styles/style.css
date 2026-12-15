@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Nik's Token Color Marker
+   ========================================================================== */
+
+/* ----- Token HUD palette -----
+   The HUD uses the same dark colors in both interface themes (--control-* variables). */
+
+#token-hud .ntcm-palette {
+  --ntcm-columns: 4;
+  --ntcm-size: 26px;
+  --ntcm-gap: 3px;
+  display: grid;
+  grid-template-columns: repeat(var(--ntcm-columns), var(--ntcm-size));
+  gap: var(--ntcm-gap);
+  padding: var(--ntcm-gap);
+  max-height: calc(8 * (var(--ntcm-size) + var(--ntcm-gap)) + 2 * var(--ntcm-gap));
+  overflow: hidden auto;
+}
+
+#token-hud .ntcm-palette .ntcm-marker {
+  width: var(--ntcm-size);
+  height: var(--ntcm-size);
+  margin: 0;
+  padding: 1px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  object-fit: contain;
+  opacity: 0.6;
+  cursor: var(--cursor-pointer);
+}
+
+#token-hud .ntcm-palette .ntcm-marker:hover {
+  opacity: 1;
+}
+
+#token-hud .ntcm-palette .ntcm-marker.active {
+  opacity: 1;
+  border-color: var(--control-active-border-color);
+}
+
+#token-hud .ntcm-palette .ntcm-remove-deleted {
+  width: var(--ntcm-size);
+  height: var(--ntcm-size);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--control-icon-color);
+  font-size: 16px;
+  cursor: var(--cursor-pointer);
+}
+
+#token-hud .ntcm-palette .ntcm-remove-deleted:hover {
+  color: var(--control-active-border-color);
+  box-shadow: none;
+}
+
+/* The rainbow button keeps its colors; the core filter would turn it white */
+#token-hud .ntcm-button.ntcm-rainbow img {
+  filter: none;
+}
+
+/* ----- PF2e chat ----- */
+
+.ntcm-chat-icon {
+  display: inline;
+  width: 14px;
+  height: 14px;
+  margin: 0 0 0 2px;
+  border: none;
+  vertical-align: text-bottom;
+}
+
+/* ----- Marker Colors window ----- */
+
+#niks-tcm-color-config {
+  --ntcm-border: var(--color-border, #7a7971);
+}
+
+/* The template part has a single root element (required by HandlebarsApplicationMixin) */
+#niks-tcm-color-config .ntcm-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+}
+
+#niks-tcm-color-config .ntcm-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+#niks-tcm-color-config .ntcm-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  /* Core tables hide overflow, which keeps the header from sticking */
+  overflow: visible;
+}
+
+#niks-tcm-color-config .ntcm-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 4px 6px;
+  text-align: left;
+  border-bottom: 2px solid var(--ntcm-border);
+  /* The window background is slightly transparent in the dark theme: blur the rows scrolling below */
+  background: var(--background);
+  backdrop-filter: blur(6px);
+}
+
+#niks-tcm-color-config .ntcm-table tbody tr {
+  border-bottom: 1px solid var(--ntcm-border);
+}
+
+#niks-tcm-color-config .ntcm-table td {
+  padding: 3px 6px;
+  vertical-align: middle;
+}
+
+#niks-tcm-color-config .ntcm-col-order {
+  width: 24px;
+}
+
+#niks-tcm-color-config .ntcm-col-order button {
+  --button-size: 14px;
+  display: block;
+  margin: 0;
+}
+
+#niks-tcm-color-config .ntcm-col-preview {
+  width: 40px;
+  text-align: center;
+}
+
+#niks-tcm-color-config .ntcm-col-preview img {
+  width: 30px;
+  height: 30px;
+  padding: 1px;
+  border: none;
+  border-radius: 6px;
+  /* Tinted by the text color, so white markers show in the light theme and black ones in the dark theme */
+  background: color-mix(in srgb, currentColor 25%, transparent);
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+#niks-tcm-color-config .ntcm-col-delete {
+  width: 32px;
+}
+
+#niks-tcm-color-config .ntcm-look {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#niks-tcm-color-config .ntcm-look color-picker {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+#niks-tcm-color-config .ntcm-look input[type="text"] {
+  flex: 0 0 4.5em;
+  text-align: center;
+}
+
+#niks-tcm-color-config .form-footer {
+  flex: 0 0 auto;
+}

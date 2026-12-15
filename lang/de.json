@@ -1,0 +1,78 @@
+{
+    "NTCM": {
+        "settings": {
+            "showButton": {
+                "name": "Marker-Schaltfläche anzeigen",
+                "hint": "Fügt dem Token-HUD eine Schaltfläche hinzu, die die Marker-Palette öffnet."
+            },
+            "gmOnly": {
+                "name": "Marker-Schaltfläche nur für die SL",
+                "hint": "Spieler sehen die Marker-Schaltfläche nicht."
+            },
+            "monochromeIcon": {
+                "name": "Einfarbige Schaltfläche",
+                "hint": "Zeigt die Marker-Schaltfläche weiß statt in Regenbogenfarben."
+            },
+            "showInChat": {
+                "name": "Marker in Chatnachrichten",
+                "hint": "Zeigt die Marker des Ziels neben seinem Namen in Angriffs- und Probennachrichten."
+            },
+            "maxFontSize": {
+                "name": "Textgröße",
+                "hint": "Größte Schriftgröße des Texts auf Markern. Längere Texte werden verkleinert, bis sie passen. Marker auf Tokens ändern sich sofort."
+            },
+            "iconDirectory": {
+                "name": "Symbolordner",
+                "hint": "Ordner in den Benutzerdaten, in dem die Marker-Symbole gespeichert werden. Eine Änderung erfordert ein Neuladen."
+            },
+            "colorConfig": {
+                "name": "Markerfarben",
+                "label": "Marker bearbeiten",
+                "hint": "Marker der Palette hinzufügen, ändern, sortieren und löschen."
+            }
+        },
+        "hud": {
+            "button": "Farbmarker",
+            "removeDeleted": "Marker entfernen, deren Farbe gelöscht wurde"
+        },
+        "config": {
+            "title": "Markerfarben",
+            "preview": "Marker",
+            "name": "Name",
+            "look": "Hintergrund, Text, Textfarbe",
+            "background": "Hintergrundfarbe",
+            "text": "Text",
+            "textHint": "Text auf dem Marker, bis zu 3 Zeichen",
+            "textColor": "Textfarbe",
+            "image": "Bild",
+            "moveUp": "Nach oben",
+            "moveDown": "Nach unten",
+            "delete": "Löschen",
+            "addColor": "Farbe hinzufügen",
+            "addImage": "Bild hinzufügen",
+            "newColor": "Neue Farbe",
+            "newImage": "Neues Bild",
+            "deleteTitle": "Marker löschen",
+            "deleteContent": "Den Marker „{name}“ löschen? Tokens, die ihn tragen, behalten ihn, bis er mit dem Mülleimer der Palette entfernt wird.",
+            "invalidColor": "Farben müssen Hex-Werte wie #ff0000 sein. Der ungültige Wert wurde nicht gespeichert."
+        },
+        "defaults": {
+            "red": "Rot",
+            "orange": "Orange",
+            "yellow": "Gelb",
+            "white": "Weiß",
+            "green": "Grün",
+            "blue": "Blau",
+            "purple": "Lila",
+            "black": "Schwarz",
+            "number1": "Nummer 1",
+            "number2": "Nummer 2",
+            "abc": "ABC",
+            "rainbow": "Regenbogen"
+        },
+        "notifications": {
+            "migrated": "Nik's Token Color Marker: Die Marker und Einstellungen von Token Color Marker wurden übernommen.",
+            "legacyActive": "Nik's Token Color Marker ist ausgeschaltet, solange Token Color Marker aktiv ist. Deaktiviere eines der beiden Module."
+        }
+    }
+}

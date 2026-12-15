@@ -1,0 +1,55 @@
+<div class="ntcm-body">
+  <div class="ntcm-scroll">
+    <table class="ntcm-table">
+      <thead>
+        <tr>
+          <th class="ntcm-col-order"></th>
+          <th class="ntcm-col-preview">{{localize "NTCM.config.preview"}}</th>
+          <th>{{localize "NTCM.config.name"}}</th>
+          <th>{{localize "NTCM.config.look"}}</th>
+          <th class="ntcm-col-delete"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each colors}}
+        <tr data-color-id="{{id}}">
+          <td class="ntcm-col-order">
+            <button type="button" class="icon fa-solid fa-caret-up" data-action="moveUp" {{disabled isFirst}}
+              data-tooltip aria-label="{{localize "NTCM.config.moveUp"}}"></button>
+            <button type="button" class="icon fa-solid fa-caret-down" data-action="moveDown" {{disabled isLast}}
+              data-tooltip aria-label="{{localize "NTCM.config.moveDown"}}"></button>
+          </td>
+          <td class="ntcm-col-preview">
+            {{#if preview}}<img src="{{preview}}" alt="{{label}}">{{else}}<i class="fa-solid fa-image" inert></i>{{/if}}
+          </td>
+          <td><input type="text" name="colors.{{id}}.label" value="{{label}}" aria-label="{{localize "NTCM.config.name"}}"></td>
+          <td>
+            {{#if isCustom}}
+            <file-picker type="image" name="colors.{{id}}.filePath" value="{{filePath}}"
+              aria-label="{{localize "NTCM.config.image"}}"></file-picker>
+            {{else}}
+            <div class="ntcm-look">
+              <color-picker name="colors.{{id}}.hex" value="{{hex}}" data-tooltip
+                aria-label="{{localize "NTCM.config.background"}}"></color-picker>
+              <input type="text" name="colors.{{id}}.text" value="{{text}}" maxlength="{{@root.maxTextLength}}"
+                placeholder="{{localize "NTCM.config.text"}}" data-tooltip aria-label="{{localize "NTCM.config.textHint"}}">
+              <color-picker name="colors.{{id}}.textColor" value="{{textColor}}" data-tooltip
+                aria-label="{{localize "NTCM.config.textColor"}}"></color-picker>
+            </div>
+            {{/if}}
+          </td>
+          <td class="ntcm-col-delete">
+            <button type="button" class="icon fa-solid fa-trash" data-action="deleteColor"
+              data-tooltip aria-label="{{localize "NTCM.config.delete"}}"></button>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="form-footer">
+    <button type="button" data-action="addColor"><i class="fa-solid fa-plus" inert></i> {{localize "NTCM.config.addColor"}}</button>
+    <button type="button" data-action="addImage"><i class="fa-solid fa-image" inert></i> {{localize "NTCM.config.addImage"}}</button>
+  </footer>
+</div>

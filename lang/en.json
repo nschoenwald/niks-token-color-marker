@@ -1,0 +1,78 @@
+{
+    "NTCM": {
+        "settings": {
+            "showButton": {
+                "name": "Show Marker Button",
+                "hint": "Adds a button to the Token HUD that opens the marker palette."
+            },
+            "gmOnly": {
+                "name": "Marker Button for the GM Only",
+                "hint": "Players don't see the marker button."
+            },
+            "monochromeIcon": {
+                "name": "Monochrome Button",
+                "hint": "Shows the marker button in white instead of in rainbow colors."
+            },
+            "showInChat": {
+                "name": "Markers in Chat Messages",
+                "hint": "Shows the markers of the target next to its name in attack and check messages."
+            },
+            "maxFontSize": {
+                "name": "Text Size",
+                "hint": "Largest size of the text on markers. Longer texts are made smaller to fit. Markers already on tokens change right away."
+            },
+            "iconDirectory": {
+                "name": "Icon Folder",
+                "hint": "Folder in the user data where the marker icons are saved. Changing it requires a reload."
+            },
+            "colorConfig": {
+                "name": "Marker Colors",
+                "label": "Edit Markers",
+                "hint": "Add, change, sort and delete the markers of the palette."
+            }
+        },
+        "hud": {
+            "button": "Color Markers",
+            "removeDeleted": "Remove markers whose color was deleted"
+        },
+        "config": {
+            "title": "Marker Colors",
+            "preview": "Marker",
+            "name": "Name",
+            "look": "Background, Text, Text Color",
+            "background": "Background color",
+            "text": "Text",
+            "textHint": "Text on the marker, up to 3 characters",
+            "textColor": "Text color",
+            "image": "Image",
+            "moveUp": "Move Up",
+            "moveDown": "Move Down",
+            "delete": "Delete",
+            "addColor": "Add Color",
+            "addImage": "Add Image",
+            "newColor": "New Color",
+            "newImage": "New Image",
+            "deleteTitle": "Delete Marker",
+            "deleteContent": "Delete the marker \"{name}\"? Tokens that carry it keep it until it's removed with the trash button of the palette.",
+            "invalidColor": "Colors must be hex values like #ff0000. The invalid value was not saved."
+        },
+        "defaults": {
+            "red": "Red",
+            "orange": "Orange",
+            "yellow": "Yellow",
+            "white": "White",
+            "green": "Green",
+            "blue": "Blue",
+            "purple": "Purple",
+            "black": "Black",
+            "number1": "Number 1",
+            "number2": "Number 2",
+            "abc": "ABC",
+            "rainbow": "Rainbow"
+        },
+        "notifications": {
+            "migrated": "Nik's Token Color Marker: the markers and settings of Token Color Marker were copied over.",
+            "legacyActive": "Nik's Token Color Marker is turned off while Token Color Marker is active. Deactivate one of the two."
+        }
+    }
+}

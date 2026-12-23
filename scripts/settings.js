@@ -5,6 +5,7 @@
  * `migration.js` maps the keys of the original module to these.
  *
  * @introduced v14.0.0
+ * @updated v14.0.1 Changes of the marker list are applied by its onChange, whoever made them
  */
 import { MODULE_ID, isPF2e } from "./context.js";
 import { getDefaultColors } from "./colors.js";
@@ -28,17 +29,24 @@ export function registerSettings() {
     register("monochromeIcon", { type: Boolean, default: false, onChange: refreshTokenHUD });
     if (isPF2e()) register("showInChat", { type: Boolean, default: true, onChange: () => ui.chat?.render() });
 
+    /** After changes of the marker list or how icons are drawn, on every client. */
+    const onIconsChanged = (value, options) => {
+        ColorConfig.refresh();
+        // `main.js` applies the changes once after the migration
+        if (options?.[MIGRATION_OPTION]) refreshTokenHUD();
+        else applyIconChanges();
+    };
+
     const choices = Object.fromEntries(FONT_SIZES.map(size => [size, `${size} px`]));
     register("maxFontSize", {
-        type: String, default: DEFAULT_FONT_SIZE, choices,
-        onChange: (value, options) => options?.[MIGRATION_OPTION] ? refreshTokenHUD() : applyIconChanges()
+        type: String, default: DEFAULT_FONT_SIZE, choices, onChange: onIconsChanged
     });
     register("iconDirectory", {
         type: String, default: `assets/${MODULE_ID}`, filePicker: "folder", requiresReload: true
     });
 
-    // Changed by the Marker Colors window, which applies the icon changes itself
-    register("colors", { type: Array, default: getDefaultColors(), config: false, onChange: refreshTokenHUD });
+    // Changed by the Marker Colors window
+    register("colors", { type: Array, default: getDefaultColors(), config: false, onChange: onIconsChanged });
     register("legacyMigrated", { type: Boolean, default: false, config: false });
 
     game.settings.registerMenu(MODULE_ID, "colorConfig", {

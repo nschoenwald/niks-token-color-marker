@@ -46,7 +46,7 @@ effects palette: opening one closes the other.
 
 ### Markers
 
-A marker is either a rounded square in a color, with up to 3 characters of text (numbers, letters), or any image you
+A marker is either a rounded square in a color, with up to 3 characters of text (numbers, letters, emojis), or any image you
 choose. The palette starts with eight colors, two numbers, "ABC" and a rainbow image.
 
 **Marker Colors** in the module settings edits the list: add colors and images, change names, colors and texts, sort

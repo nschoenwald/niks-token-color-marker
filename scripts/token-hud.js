@@ -10,9 +10,9 @@
  * @introduced v14.0.0
  */
 import { MODULE_ID, getSetting } from "./context.js";
-import { getColors } from "./colors.js";
+import { getColor, getColors } from "./colors.js";
 import { getDisplayImage } from "./icons.js";
-import { getMarkers, hasDeletedMarkers, removeDeletedMarkers, toggleMarker } from "./markers.js";
+import { getMarkers, removeDeletedMarkers, toggleMarker } from "./markers.js";
 
 const escape = foundry.utils.escapeHTML;
 
@@ -37,13 +37,14 @@ function onRenderTokenHUD(app, html) {
     if (!actor || !column || !isButtonShown() || column.querySelector(`[data-palette="${MODULE_ID}"]`)) return;
 
     const active = new Set(getMarkers(actor).map(m => m.id));
+    const hasDeleted = Array.from(active).some(id => !getColor(id));
     const entries = getColors().map(color => {
         const src = getDisplayImage(color);
         if (!src) return "";
         return `<img class="ntcm-marker${active.has(color.id) ? " active" : ""}" src="${escape(src)}"
             data-color-id="${escape(color.id)}" data-tooltip-text="${escape(color.label)}" alt="${escape(color.label)}">`;
     });
-    if (hasDeletedMarkers(actor)) {
+    if (hasDeleted) {
         const label = escape(_loc("NTCM.hud.removeDeleted"));
         entries.push(`<button type="button" class="ntcm-remove-deleted" data-tooltip aria-label="${label}">
             <i class="fa-solid fa-trash" inert></i></button>`);

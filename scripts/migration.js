@@ -4,9 +4,10 @@
  * module's icons afterwards (`refresh.js`).
  *
  * @introduced v14.0.0
+ * @updated v14.0.1 Repairs lists saved by 14.0.0
  */
 import { LEGACY_ID, MODULE_ID, MODULE_NAME, getSetting } from "./context.js";
-import { normalizeColor } from "./colors.js";
+import { areColorsSaved, getColors, normalizeColor, saveColors } from "./colors.js";
 import { FONT_SIZES } from "./icons.js";
 
 /** Passed with the copied settings, so their onChange handlers can skip work that runs after the migration anyway. */
@@ -68,5 +69,24 @@ export async function migrateFromLegacy() {
     } catch (err) {
         console.warn(`${MODULE_NAME} | Copying the settings of Token Color Marker failed. It's tried again on the next start.`, err);
         return false;
+    }
+}
+
+/**
+ * Repair a marker list saved by 14.0.0, as the active GM: images that belong to the original module (gone once it is
+ * uninstalled) and texts with half an emoji.
+ */
+export async function repairColors() {
+    if (!game.user.isActiveGM || !areColorsSaved()) return;
+    const colors = getColors();
+    const isBroken = color => {
+        const fixed = normalizeColor(color);
+        return fixed && ((fixed.filePath !== color.filePath) || (fixed.text !== color.text));
+    };
+    if (!colors.some(isBroken)) return;
+    try {
+        await saveColors(colors, { [MIGRATION_OPTION]: true });
+    } catch (err) {
+        console.warn(`${MODULE_NAME} | Repairing the marker list failed. It's tried again on the next start.`, err);
     }
 }

@@ -149,6 +149,11 @@
   vertical-align: middle;
 }
 
+/* The icon font sets its own display, which would show hidden icons */
+#niks-tcm-color-config .ntcm-col-preview [hidden] {
+  display: none;
+}
+
 #niks-tcm-color-config .ntcm-col-delete {
   width: 32px;
 }

@@ -20,20 +20,21 @@
               data-tooltip aria-label="{{localize "NTCM.config.moveDown"}}"></button>
           </td>
           <td class="ntcm-col-preview">
-            {{#if preview}}<img src="{{preview}}" alt="{{label}}">{{else}}<i class="fa-solid fa-image" inert></i>{{/if}}
+            <img src="{{preview}}" alt="{{label}}" {{#unless preview}}hidden{{/unless}}>
+            <i class="fa-solid fa-image" inert {{#if preview}}hidden{{/if}}></i>
           </td>
-          <td><input type="text" name="colors.{{id}}.label" value="{{label}}" aria-label="{{localize "NTCM.config.name"}}"></td>
+          <td><input type="text" name="colors.{{id}}.label" value="{{label}}" data-stored="{{label}}" aria-label="{{localize "NTCM.config.name"}}"></td>
           <td>
             {{#if isCustom}}
-            <file-picker type="image" name="colors.{{id}}.filePath" value="{{filePath}}"
+            <file-picker type="image" name="colors.{{id}}.filePath" value="{{filePath}}" data-stored="{{filePath}}"
               aria-label="{{localize "NTCM.config.image"}}"></file-picker>
             {{else}}
             <div class="ntcm-look">
-              <color-picker name="colors.{{id}}.hex" value="{{hex}}" data-tooltip
+              <color-picker name="colors.{{id}}.hex" value="{{hex}}" data-stored="{{hex}}" data-tooltip
                 aria-label="{{localize "NTCM.config.background"}}"></color-picker>
-              <input type="text" name="colors.{{id}}.text" value="{{text}}" maxlength="{{@root.maxTextLength}}"
+              <input type="text" name="colors.{{id}}.text" value="{{text}}" data-stored="{{text}}"
                 placeholder="{{localize "NTCM.config.text"}}" data-tooltip aria-label="{{localize "NTCM.config.textHint"}}">
-              <color-picker name="colors.{{id}}.textColor" value="{{textColor}}" data-tooltip
+              <color-picker name="colors.{{id}}.textColor" value="{{textColor}}" data-stored="{{textColor}}" data-tooltip
                 aria-label="{{localize "NTCM.config.textColor"}}"></color-picker>
             </div>
             {{/if}}

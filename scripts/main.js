@@ -6,7 +6,7 @@
  */
 import { LEGACY_ID, MODULE_NAME } from "./context.js";
 import { initChatPF2e } from "./chat-pf2e.js";
-import { migrateFromLegacy } from "./migration.js";
+import { migrateFromLegacy, repairColors } from "./migration.js";
 import { applyIconChanges } from "./refresh.js";
 import { registerSettings } from "./settings.js";
 import { initTokenHUD } from "./token-hud.js";
@@ -31,6 +31,7 @@ Hooks.once("ready", async () => {
         return;
     }
     await migrateFromLegacy();
+    await repairColors();
     // Saves icons that are missing (first start, new folder, colors changed elsewhere) and updates markers
     // still using older icons, e.g. those of the original module
     await applyIconChanges();
